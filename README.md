@@ -2,6 +2,36 @@
 
 API de usuários, roles e autenticação (FastAPI + Tortoise ORM).
 
+## Servidor
+
+A API é o `app` de `src/main.py`. Rode os comandos na raiz do projeto.
+
+Ela lê do ambiente, ou do `.env` (modelo em `.env.example`):
+
+| Variável | Obrigatória | Padrão |
+| --- | --- | --- |
+| `DATABASE_URL` | sim | |
+| `SECRET_KEY` | sim | |
+| `DATABASE_POOL_SIZE` (conexões por processo) | não | 5 |
+| `ARGON2_SALT_LENGTH` | não | 16 |
+
+A API não cria nem altera tabelas ao subir: o banco já precisa ter o schema.
+
+Desenvolvimento, com recarga a cada mudança (usa o `requirements-dev.txt`):
+
+```bash
+.venv/bin/uvicorn src.main:app --reload
+```
+
+Produção:
+
+```bash
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn src.main:app --host 0.0.0.0 --port 8000
+```
+
+`GET /health` responde `{"status":"ok"}` sem acessar o banco.
+
 ## Testes
 
 Os testes rodam contra um Postgres próprio (`db-test`, porta 5434), separado do banco de desenvolvimento. O banco é descartável: os dados ficam em memória.

@@ -1,4 +1,4 @@
-from ..exceptions import CoreException
+from src.common.exceptions import CoreException
 
 
 class InvalidCredentialsException(CoreException):

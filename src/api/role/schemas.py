@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field
 
-from ..schemas import InputSchema, RoleMinimalSchema, omittable
+from src.common.schemas import InputSchema, RoleMinimalSchema, omittable
 
 
 class RoleSchema(RoleMinimalSchema):
