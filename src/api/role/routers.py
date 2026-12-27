@@ -9,8 +9,8 @@ from .exceptions import RoleNotFoundException
 from .schemas import RoleSchema, RoleCreateSchema, RoleUpdateSchema
 from .validations import validate_name
 from ..authentication import Authorization
-from ..database import pagination
-from ..schemas import PaginationSchema, UserPrincipal, ordering_by
+from src.common.pagination import pagination
+from src.common.schemas import PaginationSchema, UserPrincipal, ordering_by
 
 router = APIRouter(prefix="/roles", tags=["roles"])
 

@@ -4,7 +4,7 @@ from uuid import UUID
 from pydantic import EmailStr, Field, field_validator
 from typing import Optional, List
 
-from ..schemas import InputSchema, BaseSchema, UserMinimalSchema, RoleMinimalSchema, omittable
+from src.common.schemas import InputSchema, BaseSchema, UserMinimalSchema, RoleMinimalSchema, omittable
 
 
 class UserSchema(UserMinimalSchema):

@@ -10,7 +10,7 @@ from src.infrastructure.persistence.tortoise_orm.models import User
 from .schemas import AuthenticateSchema, TokenSchema
 from ..authentication import authenticated
 from ..password import verify_password
-from ..schemas import UserPrincipal
+from src.common.schemas import UserPrincipal
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

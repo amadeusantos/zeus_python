@@ -6,7 +6,7 @@ from starlette.responses import JSONResponse
 from tortoise.contrib.fastapi import register_tortoise
 
 from src.config import envSettings
-from src.api.exceptions import CoreException
+from src.common.exceptions import CoreException
 from src.api.user.routers import router as user_router
 from src.api.role.routers import router as role_router
 from src.api.auth.routers import router as auth_router

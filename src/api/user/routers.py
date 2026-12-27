@@ -8,9 +8,9 @@ from .validations import validate_email
 from .schemas import UserCreateSchema, UserUpdateSchema, UserSchema
 from .actions import get_roles, sync_roles
 from ..authentication import Authorization
-from ..database import pagination
+from src.common.pagination import pagination
 from ..password import hash_password
-from ..schemas import PaginationSchema, UserMinimalSchema, UserPrincipal, ordering_by
+from src.common.schemas import PaginationSchema, UserMinimalSchema, UserPrincipal, ordering_by
 
 router = APIRouter(prefix="/users", tags=["users"])
 

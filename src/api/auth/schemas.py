@@ -1,6 +1,6 @@
 from pydantic import EmailStr
 
-from ..schemas import BaseSchema, InputSchema
+from src.common.schemas import BaseSchema, InputSchema
 
 
 class AuthenticateSchema(InputSchema):

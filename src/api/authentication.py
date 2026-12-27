@@ -5,8 +5,8 @@ import jwt
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from .exceptions import TokenInvalidException, ForbiddenException, NotAuthenticatedException
-from .schemas import UserPrincipal
+from src.common.exceptions import TokenInvalidException, ForbiddenException, NotAuthenticatedException
+from src.common.schemas import UserPrincipal
 from src.infrastructure.persistence.tortoise_orm.models import User
 from src.config import envSettings
 
