@@ -6,7 +6,7 @@ from src.infrastructure.persistence.tortoise_orm.models import User
 from .exceptions import UserNotFoundException
 from .validations import validate_email
 from .schemas import UserCreateSchema, UserUpdateSchema, UserSchema
-from .actions import sync_roles
+from .actions import get_roles, sync_roles
 from ..authentication import Authorization
 from ..database import pagination
 from ..password import hash_password
@@ -26,12 +26,13 @@ async def get_user_by_id(id: UUID) -> User:
 async def create_user(user_data: UserCreateSchema, _: UserPrincipal = Depends(Authorization(is_admin=True))):
 
     await validate_email(user_data.email)
+    roles = await get_roles(user_data.role_ids)
 
     user_create = user_data.model_dump(exclude={"role_ids"})
     user_create["password"] = await hash_password(user_create["password"])
 
     user = await User.create(**user_create)
-    await sync_roles(user, user_data.role_ids)
+    await sync_roles(user, roles)
     return await get_user_by_id(user.id)
 
 
@@ -77,7 +78,7 @@ async def update_user(id: UUID, user_data: UserUpdateSchema, _: UserPrincipal = 
         await validate_email(user_data.email)
 
     if user_data.role_ids is not None:
-        await sync_roles(user, user_data.role_ids)
+        await sync_roles(user, await get_roles(user_data.role_ids))
 
     await user.update_from_dict(user_data.model_dump(exclude_unset=True, exclude={"role_ids"}))
     await user.save()
