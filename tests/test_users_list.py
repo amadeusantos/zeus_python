@@ -4,8 +4,7 @@ from tests.helpers import bearer, create_admin_with_token, create_user
 
 pytestmark = pytest.mark.anyio
 
-# Defeito conhecido, a corrigir no ticket 03a: os itens vêm em `results`, e não em `result`.
-ITEMS_FIELD = "results"
+ITEMS_FIELD = "result"
 
 
 async def list_users(client, token, **params):

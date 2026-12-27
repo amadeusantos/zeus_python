@@ -19,5 +19,5 @@ async def pagination(
         size=size,
         total_pages=total_pages,
         total_items=total_items,
-        results=results,
+        result=results,
     )

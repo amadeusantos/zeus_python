@@ -35,9 +35,8 @@ async def admin(client):
 def items_of(response) -> list[dict]:
     assert response.status_code == 200, response.text
     body = response.json()
-    # Defeito do ticket 03a: os itens vêm em `results`; o contrato esperado é `result`.
-    assert set(body) == {"page", "size", "total_items", "total_pages", "results"}
-    return body["results"]
+    assert set(body) == {"page", "size", "total_items", "total_pages", "result"}
+    return body["result"]
 
 
 def names_of(response) -> list[str]:

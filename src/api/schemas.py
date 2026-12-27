@@ -17,7 +17,7 @@ class PaginationSchema[T](BaseSchema):
     size: int
     total_items: int
     total_pages: int
-    results: List[T]
+    result: List[T]
 
 
 class UserMinimalSchema(BaseSchema):
