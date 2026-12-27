@@ -37,6 +37,11 @@ def tortoise_cli(database_url: str, *args: str) -> str:
     return result.stdout
 
 
+async def execute_with_identifier(server: asyncpg.Connection, template: str, name: str) -> None:
+    """Para comandos sem parâmetros, como `CREATE DATABASE`: o Postgres cita o identificador."""
+    await server.execute(await server.fetchval(template, name))
+
+
 @pytest.fixture
 async def disposable_database():
     """Cria um banco vazio, só destes testes, e o remove no fim."""
@@ -47,12 +52,16 @@ async def disposable_database():
 
     server = await asyncpg.connect(envSettings.DATABASE_URL)
     try:
-        await server.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
-        await server.execute(f'CREATE DATABASE "{name}"')
+        await execute_with_identifier(
+            server, "SELECT format('DROP DATABASE IF EXISTS %I WITH (FORCE)', $1::text)", name
+        )
+        await execute_with_identifier(server, "SELECT format('CREATE DATABASE %I', $1::text)", name)
         try:
             yield database_url
         finally:
-            await server.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
+            await execute_with_identifier(
+                server, "SELECT format('DROP DATABASE %I WITH (FORCE)', $1::text)", name
+            )
     finally:
         await server.close()
 
@@ -158,7 +167,8 @@ async def test_initial_migration_can_be_unapplied_and_applied_again(disposable_d
 async def test_existing_database_adopts_the_initial_migration_keeping_its_data(
     disposable_database,
 ):
-    await execute(disposable_database, OFFICIAL_SCHEMA + INSERT_DATA)
+    await execute(disposable_database, OFFICIAL_SCHEMA)
+    await execute(disposable_database, INSERT_DATA)
     schema, data = await describe_schema(disposable_database), await read_data(disposable_database)
 
     tortoise_cli(disposable_database, "migrate", "models", "0001_initial", "--fake")
@@ -171,7 +181,8 @@ async def test_existing_database_adopts_the_initial_migration_keeping_its_data(
 async def test_database_with_roles_id_adopts_the_initial_migration_after_the_rename(
     disposable_database,
 ):
-    await execute(disposable_database, LEGACY_ROLES_ID_SCHEMA + INSERT_DATA)
+    await execute(disposable_database, LEGACY_ROLES_ID_SCHEMA)
+    await execute(disposable_database, INSERT_DATA)
     data = await read_data(disposable_database)
 
     await execute(disposable_database, "ALTER TABLE user_roles RENAME COLUMN roles_id TO role_id;")
