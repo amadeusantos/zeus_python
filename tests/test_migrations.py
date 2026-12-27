@@ -1,7 +1,7 @@
 """Migrations do schema: a CLI, a migration inicial e a adoção em bancos existentes."""
 
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -24,12 +24,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 def tortoise_cli(database_url: str, *args: str) -> str:
     """Roda o comando documentado no README, como um operador faria."""
     command = Path(sys.executable).with_name("tortoise")
-    result = subprocess.run(
+    # Falso positivo dos analisadores: comando do próprio projeto, sem shell e sem entrada externa.
+    result = subprocess.run(  # nosec B603  # nosemgrep
         [command, "-c", "src.database.TORTOISE_ORM", *args],
         cwd=PROJECT_ROOT,
         env={**os.environ, "DATABASE_URL": database_url},
         capture_output=True,
         text=True,
+        timeout=60,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     return result.stdout
@@ -111,8 +113,9 @@ INSERT INTO user_roles VALUES
 
 async def read_data(database_url: str) -> list[list[tuple]]:
     return [
-        await fetch(database_url, f"SELECT * FROM {table}")
-        for table in ("users", "roles", "user_roles")
+        await fetch(database_url, "SELECT * FROM users"),
+        await fetch(database_url, "SELECT * FROM roles"),
+        await fetch(database_url, "SELECT * FROM user_roles"),
     ]
 
 
