@@ -1,5 +1,5 @@
-from .exceptions import UserEmailAlreadyExistsException
-from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.user.exceptions import UserEmailAlreadyExistsException
+from src.modules.user.models import User
 
 
 async def validate_email(email: str):

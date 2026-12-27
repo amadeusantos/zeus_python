@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from src.config import envSettings
 
 from .exceptions import InvalidCredentialsException, UserInactiveException
-from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.user.models import User
 from .schemas import AuthenticateSchema, TokenSchema
 from ..authentication import authenticated
 from ..password import verify_password

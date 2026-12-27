@@ -2,10 +2,10 @@ from fastapi import APIRouter, status, Query, Depends
 from typing import Optional, Any, Annotated
 from uuid import UUID
 
-from src.infrastructure.persistence.tortoise_orm.models import User
-from .exceptions import UserNotFoundException
+from src.modules.user.models import User
+from src.modules.user.exceptions import UserNotFoundException
 from .validations import validate_email
-from .schemas import UserCreateSchema, UserUpdateSchema, UserSchema
+from src.modules.user.schemas import UserCreateSchema, UserUpdateSchema, UserSchema
 from .actions import sync_roles
 from ..authentication import Authorization
 from src.common.pagination import pagination

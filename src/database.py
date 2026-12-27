@@ -18,7 +18,7 @@ TORTOISE_ORM = {
     "apps": {
         "models": {
             "models": [
-                "src.infrastructure.persistence.tortoise_orm.models",
+                "src.modules.user.models",
                 "src.modules.role.models",
             ],
             "default_connection": "default",

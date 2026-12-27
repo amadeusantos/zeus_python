@@ -3,7 +3,7 @@ from tortoise.migrations.executor import MigrationExecutor
 
 from src.config import envSettings
 from src.database import TORTOISE_ORM
-from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.user.models import User
 from tests.guard import assert_test_database
 
 

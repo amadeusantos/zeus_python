@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.user.models import User
 from tests.helpers import bearer, create_role, create_user_with_token
 
 pytestmark = pytest.mark.anyio

@@ -6,7 +6,7 @@ from anyio import to_thread
 from argon2 import PasswordHasher, extract_parameters
 
 from src.api.password import hash_limiter
-from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.user.models import User
 from tests.helpers import DEFAULT_PASSWORD, bearer, create_admin_with_token, create_user, login
 
 pytestmark = pytest.mark.anyio
