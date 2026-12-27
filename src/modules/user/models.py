@@ -14,7 +14,7 @@ class User(Model):
     is_admin = fields.BooleanField(default=False, index=True)
     created_at = fields.DatetimeField(auto_now_add=True, db_default=Now())
     updated_at = fields.DatetimeField(auto_now=True, db_default=Now())
-    roles = fields.ManyToManyField(
+    roles: fields.ManyToManyRelation = fields.ManyToManyField(
         "models.Role", related_name="users", through="user_roles", forward_key="role_id"
     )
     class Meta:
