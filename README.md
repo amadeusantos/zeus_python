@@ -26,6 +26,7 @@ Desenvolvimento, com recarga a cada mudança (usa o `requirements-dev.txt`):
 Produção:
 
 ```bash
+python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/uvicorn src.main:app --host 0.0.0.0 --port 8000
 ```
