@@ -1,7 +1,7 @@
 from typing import Annotated, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Query, Depends
+from fastapi import APIRouter, Path, Query, Depends
 from starlette import status
 
 from src.api.authentication import Authorization
@@ -18,6 +18,8 @@ async def get_role_service() -> RoleService:
 
 
 RoleServiceDependency = Annotated[RoleService, Depends(get_role_service)]
+# O nome público do parâmetro continua `id`; o alias evita esconder o `id` embutido do Python.
+RoleId = Annotated[UUID, Path(alias="id")]
 
 
 @router.post("", response_model=RoleSchema, status_code=status.HTTP_201_CREATED)
@@ -46,24 +48,24 @@ async def get_roles(
 
 @router.get("/{id}", response_model=RoleSchema)
 async def get_role(
-    id: UUID, service: RoleServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
+    role_id: RoleId, service: RoleServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
 ):
-    return await service.get_role(id)
+    return await service.get_role(role_id)
 
 
 @router.patch("/{id}", response_model=RoleSchema)
 async def update_role(
-    id: UUID,
+    role_id: RoleId,
     role_data: RoleUpdateSchema,
     service: RoleServiceDependency,
     _: UserPrincipal = Depends(Authorization(is_admin=True)),
 ):
-    return await service.update_role(id, role_data)
+    return await service.update_role(role_id, role_data)
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_role(
-    id: UUID, service: RoleServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
+    role_id: RoleId, service: RoleServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
 ):
-    await service.delete_role(id)
+    await service.delete_role(role_id)
     return None

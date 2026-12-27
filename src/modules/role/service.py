@@ -33,22 +33,22 @@ class RoleService:
         await self._ensure_name_is_free(data.name)
         return await Role.create(**data.model_dump())
 
-    async def get_role(self, id: UUID) -> Role:
-        role = await Role.get_or_none(id=id)
+    async def get_role(self, role_id: UUID) -> Role:
+        role = await Role.get_or_none(id=role_id)
         if not role:
             raise RoleNotFoundException()
         return role
 
-    async def update_role(self, id: UUID, data: RoleUpdateSchema) -> Role:
-        role = await self.get_role(id)
+    async def update_role(self, role_id: UUID, data: RoleUpdateSchema) -> Role:
+        role = await self.get_role(role_id)
         if data.name and role.name != data.name:
             await self._ensure_name_is_free(data.name)
         await role.update_from_dict(data.model_dump(exclude_unset=True))
         await role.save()
         return role
 
-    async def delete_role(self, id: UUID) -> None:
-        role = await self.get_role(id)
+    async def delete_role(self, role_id: UUID) -> None:
+        role = await self.get_role(role_id)
         await role.delete()
 
     async def _ensure_name_is_free(self, name: str) -> None:
