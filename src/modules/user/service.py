@@ -60,6 +60,9 @@ class UserService:
             raise UserNotFoundException()
         return user
 
+    async def find_user_by_email(self, email: str) -> User | None:
+        return await User.get_or_none(email=email)
+
     async def update_user(self, user_id: UUID, data: UserUpdateSchema) -> User:
         user = await self.get_user(user_id)
         if data.email and user.email != data.email:
