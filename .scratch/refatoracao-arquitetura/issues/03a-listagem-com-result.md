@@ -4,8 +4,8 @@
 
 **Blocked by:** 02: Contratos de `/users`; 03: Contratos de `/roles` e erros gerais
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `GET /users` e `GET /roles` devolvem `{ page, size, total_items, total_pages, result }`
-- [ ] O campo `results` não existe mais na resposta nem no OpenAPI
-- [ ] Só as asserções sobre esse campo mudaram nos testes de contrato
+- [x] `GET /users` e `GET /roles` devolvem `{ page, size, total_items, total_pages, result }`
+- [x] O campo `results` não existe mais na resposta nem no OpenAPI
+- [x] Só as asserções sobre esse campo mudaram nos testes de contrato
