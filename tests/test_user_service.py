@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 import pytest
 from argon2 import PasswordHasher
 from asyncpg.exceptions import RaiseError  # type: ignore[import-untyped]  # o pacote não publica tipos
+from tortoise.connection import get_connection
 
 from src.modules.role.exceptions import RoleNotFoundException
 from src.modules.role.service import RoleService
@@ -268,7 +269,7 @@ async def test_lists_the_users_in_the_requested_order(service, three_users, orde
 @asynccontextmanager
 async def failing_role_sync():
     """Faz o banco recusar vínculos novos em `user_roles`, como numa falha no meio da sincronização."""
-    database = User._meta.db
+    database = get_connection("default")
     await database.execute_script(
         """
         CREATE FUNCTION fail_user_roles_insert() RETURNS trigger LANGUAGE plpgsql
