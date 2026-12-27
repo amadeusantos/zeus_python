@@ -11,9 +11,10 @@ async def pagination(
 ) -> PaginationSchema:
     offset = (page - 1) * size
     limit = size
-    total_items = await model.all().count()
+    query = model.filter(**filters)
+    total_items = await query.count()
     total_pages = math.ceil(total_items / size)
-    results = await model.all().offset(offset).limit(limit).filter(**filters).order_by(*orderings)
+    results = await query.offset(offset).limit(limit).order_by(*orderings)
     return PaginationSchema(
         page=page,
         size=size,
