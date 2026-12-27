@@ -4,13 +4,13 @@
 
 **Blocked by:** 01: Ambiente de testes e contratos de `/health` e `/auth`
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Listagem: paginação, `ordering` crescente e decrescente, e filtros `email`, `active` e `full_name_contains`
-- [ ] Criação: 201 com roles, 409 para e-mail repetido e 422 para cada regra de senha
-- [ ] Busca, PATCH parcial e DELETE: sucesso e 404; o PATCH para um e-mail existente retorna 409
-- [ ] `role_ids` substitui o conjunto anterior, e uma lista vazia remove todas as roles
-- [ ] Depois do DELETE, a busca por id retorna 404
-- [ ] Todas as rotas respondem 401 sem token e 403 para não-admin
-- [ ] Os defeitos dos tickets 03a e 03b são registrados como estão hoje, com um comentário que aponta para o ticket
-- [ ] Outros defeitos encontrados são reportados ao orquestrador, sem correção neste ticket
+- [x] Listagem: paginação, `ordering` crescente e decrescente, e filtros `email`, `active` e `full_name_contains`
+- [x] Criação: 201 com roles, 409 para e-mail repetido e 422 para cada regra de senha
+- [x] Busca, PATCH parcial e DELETE: sucesso e 404; o PATCH para um e-mail existente retorna 409
+- [x] `role_ids` substitui o conjunto anterior, e uma lista vazia remove todas as roles
+- [x] Depois do DELETE, a busca por id retorna 404
+- [x] Todas as rotas respondem 401 sem token e 403 para não-admin
+- [x] Os defeitos dos tickets 03a e 03b são registrados como estão hoje, com um comentário que aponta para o ticket
+- [x] Outros defeitos encontrados são reportados ao orquestrador, sem correção neste ticket
