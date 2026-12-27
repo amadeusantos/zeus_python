@@ -19,6 +19,7 @@ TORTOISE_ORM = {
         "models": {
             "models": ["src.infrastructure.persistence.tortoise_orm.models"],
             "default_connection": "default",
+            "migrations": "src.migrations",
         }
     },
 }
