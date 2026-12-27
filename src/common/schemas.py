@@ -50,11 +50,3 @@ class UserMinimalSchema(BaseSchema):
 class RoleMinimalSchema(BaseSchema):
     id: UUID
     name: str
-
-
-class UserPrincipal(BaseSchema):
-    id: UUID
-    full_name: str
-    email: str
-    is_admin: bool
-    roles: List[RoleMinimalSchema]

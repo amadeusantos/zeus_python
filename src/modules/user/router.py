@@ -4,8 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, Path, Query, Depends
 from starlette import status
 
-from src.api.authentication import Authorization
-from src.common.schemas import PaginationSchema, UserMinimalSchema, UserPrincipal, ordering_by
+from src.common.schemas import PaginationSchema, UserMinimalSchema, ordering_by
+from src.modules.auth.dependencies import require_admin
+from src.modules.auth.schemas import UserPrincipal
 from src.modules.role.router import RoleServiceDependency
 from .schemas import UserSchema, UserCreateSchema, UserUpdateSchema
 from .service import UserService
@@ -27,7 +28,7 @@ UserId = Annotated[UUID, Path(alias="id")]
 async def create_user(
     user_data: UserCreateSchema,
     service: UserServiceDependency,
-    _: UserPrincipal = Depends(Authorization(is_admin=True)),
+    _: UserPrincipal = Depends(require_admin),
 ):
     return await service.create_user(user_data)
 
@@ -43,14 +44,14 @@ async def get_users(
     email: Annotated[Optional[str], Query()] = None,
     active: Annotated[Optional[bool], Query()] = None,
     full_name_contains: Annotated[Optional[str], Query()] = None,
-    _: UserPrincipal = Depends(Authorization(is_admin=True)),
+    _: UserPrincipal = Depends(require_admin),
 ):
     return await service.list_users(page, size, ordering, email, active, full_name_contains)
 
 
 @router.get("/{id}", response_model=UserSchema)
 async def get_user(
-    user_id: UserId, service: UserServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
+    user_id: UserId, service: UserServiceDependency, _: UserPrincipal = Depends(require_admin)
 ):
     return await service.get_user(user_id)
 
@@ -60,14 +61,14 @@ async def update_user(
     user_id: UserId,
     user_data: UserUpdateSchema,
     service: UserServiceDependency,
-    _: UserPrincipal = Depends(Authorization(is_admin=True)),
+    _: UserPrincipal = Depends(require_admin),
 ):
     return await service.update_user(user_id, user_data)
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_user(
-    user_id: UserId, service: UserServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
+    user_id: UserId, service: UserServiceDependency, _: UserPrincipal = Depends(require_admin)
 ):
     await service.delete_user(user_id)
     return None

@@ -1,3 +1,4 @@
+import secrets
 import threading
 
 import anyio
@@ -5,7 +6,7 @@ import pytest
 from anyio import to_thread
 from argon2 import PasswordHasher, extract_parameters
 
-from src.api.password import hash_limiter
+from src.modules.auth.password import hash_limiter
 from src.modules.user.models import User
 from tests.helpers import DEFAULT_PASSWORD, bearer, create_admin_with_token, create_user, login
 
@@ -158,7 +159,7 @@ async def test_keeps_the_argon2_parameters_for_new_hashes(client):
 
 async def test_returns_401_when_the_stored_hash_is_not_a_valid_argon2_hash(client):
     user = await create_user()
-    await User.filter(id=user.id).update(password="not-an-argon2-hash")
+    await User.filter(id=user.id).update(password=secrets.token_urlsafe(24))
 
     response = await client.post("/auth/authenticate", json={"email": user.email, "password": user.password})
 

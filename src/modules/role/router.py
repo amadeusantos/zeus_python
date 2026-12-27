@@ -4,8 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, Path, Query, Depends
 from starlette import status
 
-from src.api.authentication import Authorization
-from src.common.schemas import PaginationSchema, UserPrincipal, ordering_by
+from src.common.schemas import PaginationSchema, ordering_by
+from src.modules.auth.dependencies import require_admin
+from src.modules.auth.schemas import UserPrincipal
 from .schemas import RoleSchema, RoleCreateSchema, RoleUpdateSchema
 from .service import RoleService
 
@@ -26,7 +27,7 @@ RoleId = Annotated[UUID, Path(alias="id")]
 async def create_role(
     role_data: RoleCreateSchema,
     service: RoleServiceDependency,
-    _: UserPrincipal = Depends(Authorization(is_admin=True)),
+    _: UserPrincipal = Depends(require_admin),
 ):
     return await service.create_role(role_data)
 
@@ -41,14 +42,14 @@ async def get_roles(
     ] = None,
     name: Annotated[Optional[str], Query()] = None,
     active: Annotated[Optional[bool], Query()] = None,
-    _: UserPrincipal = Depends(Authorization(is_admin=True)),
+    _: UserPrincipal = Depends(require_admin),
 ):
     return await service.list_roles(page, size, ordering, name, active)
 
 
 @router.get("/{id}", response_model=RoleSchema)
 async def get_role(
-    role_id: RoleId, service: RoleServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
+    role_id: RoleId, service: RoleServiceDependency, _: UserPrincipal = Depends(require_admin)
 ):
     return await service.get_role(role_id)
 
@@ -58,14 +59,14 @@ async def update_role(
     role_id: RoleId,
     role_data: RoleUpdateSchema,
     service: RoleServiceDependency,
-    _: UserPrincipal = Depends(Authorization(is_admin=True)),
+    _: UserPrincipal = Depends(require_admin),
 ):
     return await service.update_role(role_id, role_data)
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_role(
-    role_id: RoleId, service: RoleServiceDependency, _: UserPrincipal = Depends(Authorization(is_admin=True))
+    role_id: RoleId, service: RoleServiceDependency, _: UserPrincipal = Depends(require_admin)
 ):
     await service.delete_role(role_id)
     return None
