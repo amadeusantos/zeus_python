@@ -1,7 +1,6 @@
 from datetime import datetime, timezone, timedelta
 
 import jwt
-from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError, VerifyMismatchError, InvalidHashError
 from fastapi import APIRouter, Depends
 from src.config import envSettings
@@ -10,6 +9,7 @@ from .exceptions import InvalidCredentialsException, UserInactiveException
 from src.infrastructure.persistence.tortoise_orm.models import User
 from .schemas import AuthenticateSchema, TokenSchema
 from ..authentication import authenticated
+from ..password import verify_password
 from ..schemas import UserPrincipal
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -26,9 +26,8 @@ async def get_user_by_email(email: str) -> User:
 @router.post("/authenticate", response_model=TokenSchema)
 async def authenticate(data: AuthenticateSchema):
     user = await get_user_by_email(data.email)
-    password_hasher = PasswordHasher(salt_len=envSettings.ARGON2_SALT_LENGTH)
     try:
-        password_hasher.verify(user.password, data.password)
+        await verify_password(user.password, data.password)
     except (VerificationError, VerifyMismatchError, InvalidHashError):
         raise InvalidCredentialsException()
     token = jwt.encode({"sub": str(user.id), 'iat': datetime.now(timezone.utc),
