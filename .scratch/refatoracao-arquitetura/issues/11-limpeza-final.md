@@ -11,4 +11,4 @@
 - [ ] O `mypy` roda sem erros novos em relação ao início da refatoração
 - [ ] O servidor sobe com o comando documentado e responde em `/health`
 - [ ] A estrutura bate com o ADR-0001, ou a divergência foi registrada nele
-- [ ] Todos os testes de contrato e de services passam, sem edição dos testes de contrato
+- [ ] Todos os testes de contrato e de services passam, sem edição dos testes de contrato, exceto linhas de `import` cujo caminho mudou

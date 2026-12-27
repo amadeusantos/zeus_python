@@ -10,4 +10,4 @@
 - [ ] O router só trata HTTP, e o service não depende de HTTP
 - [ ] Testes do service cobrem nome único, busca inexistente, filtros e atualização parcial
 - [ ] O código antigo de role foi removido
-- [ ] Todos os testes de contrato passam sem edição
+- [ ] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou
