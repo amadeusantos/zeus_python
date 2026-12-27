@@ -4,8 +4,8 @@
 
 **Blocked by:** 03a: Listagem com o campo `result`
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Um teste falha antes da correção e passa depois dela
-- [ ] Os totais estão corretos em `/users` e `/roles`, com filtros, sem filtros e sem resultados
-- [ ] Só as asserções sobre os totais mudaram nos testes de contrato
+- [x] Um teste falha antes da correção e passa depois dela
+- [x] Os totais estão corretos em `/users` e `/roles`, com filtros, sem filtros e sem resultados
+- [x] Só as asserções sobre os totais mudaram nos testes de contrato
