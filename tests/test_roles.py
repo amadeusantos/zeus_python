@@ -131,23 +131,22 @@ async def test_filters_the_roles(client, admin, filters, names):
     assert names_of(response) == names
 
 
-# Defeito do ticket 03b: `total_items` e `total_pages` contam todas as roles, ignorando os filtros.
-# Estes são os únicos totais com filtro na suíte de `/roles`.
 @pytest.mark.parametrize(
-    ("filters", "totals"),
+    ("filters", "size", "totals"),
     [
-        pytest.param({"name": "editors"}, (3, 2), id="name"),
-        pytest.param({"active": "false"}, (3, 2), id="active"),
-        pytest.param({"name": "nobody"}, (3, 2), id="no-match"),
+        pytest.param({"name": "editors"}, 2, (1, 1), id="name"),
+        pytest.param({"active": "false"}, 2, (1, 1), id="inactive"),
+        pytest.param({"name": "nobody"}, 2, (0, 0), id="no-match"),
+        pytest.param({"active": "true"}, 1, (2, 2), id="more-than-one-page"),
     ],
 )
-async def test_totals_ignore_the_filters(client, admin, filters, totals):
+async def test_totals_count_only_the_filtered_items(client, admin, filters, size, totals):
     await create_roles("viewers", "editors")
     await create_role(name="retired", active=False)
 
-    response = await client.get("/roles", params={**filters, "size": 2}, headers=admin)
+    response = await client.get("/roles", params={**filters, "size": size}, headers=admin)
 
-    assert pagination_of(response) == (1, 2, *totals)
+    assert pagination_of(response) == (1, size, *totals)
 
 
 # Criação

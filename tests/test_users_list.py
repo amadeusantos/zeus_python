@@ -121,14 +121,16 @@ async def test_filters_the_list(client, filters, expected_names):
 
 
 @pytest.mark.parametrize(
-    "filters",
-    [{"full_name_contains": "silva"}, {"full_name_contains": "nobody"}],
+    "filters, size, total_items, total_pages",
+    [
+        pytest.param({"full_name_contains": "silva"}, 3, 2, 1, id="some-match"),
+        pytest.param({"full_name_contains": "nobody"}, 3, 0, 0, id="no-match"),
+        pytest.param({"active": "true"}, 2, 3, 2, id="more-than-one-page"),
+    ],
 )
-async def test_totals_ignore_the_filters(client, filters):
+async def test_totals_count_only_the_filtered_items(client, filters, size, total_items, total_pages):
     token = await create_directory(client)
 
-    body = await list_users(client, token, size=3, **filters)
+    body = await list_users(client, token, size=size, **filters)
 
-    # Defeito conhecido, a corrigir no ticket 03b: os totais contam todos os usuários,
-    # e não só os que atendem ao filtro.
-    assert pagination_of(body) == {"page": 1, "size": 3, "total_items": 4, "total_pages": 2}
+    assert pagination_of(body) == {"page": 1, "size": size, "total_items": total_items, "total_pages": total_pages}
