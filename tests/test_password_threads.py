@@ -1,3 +1,4 @@
+import secrets
 import threading
 
 import anyio
@@ -158,7 +159,7 @@ async def test_keeps_the_argon2_parameters_for_new_hashes(client):
 
 async def test_returns_401_when_the_stored_hash_is_not_a_valid_argon2_hash(client):
     user = await create_user()
-    await User.filter(id=user.id).update(password="not-an-argon2-hash")
+    await User.filter(id=user.id).update(password=secrets.token_urlsafe(24))
 
     response = await client.post("/auth/authenticate", json={"email": user.email, "password": user.password})
 
