@@ -1,0 +1,21 @@
+# Nome fixo do projeto, para não colidir com os containers e volumes do node-app.
+name: python-app
+
+services:
+  db-test:
+    image: postgres:15
+    container_name: python-app-db-test
+    environment:
+      POSTGRES_DB: auth_db_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:5434:5432"
+    # Banco descartável: os dados ficam em memória.
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "auth_db_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
