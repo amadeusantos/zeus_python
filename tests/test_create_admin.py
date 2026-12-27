@@ -93,6 +93,7 @@ def run_command(directory: Path, variables: dict[str, str]) -> subprocess.Comple
         capture_output=True,
         text=True,
         timeout=60,
+        check=False,
     )
     assert "Traceback" not in result.stderr, result.stderr
     return result

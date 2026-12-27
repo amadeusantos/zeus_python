@@ -13,20 +13,12 @@ from tortoise import Tortoise
 from tortoise.exceptions import DBConnectionError, IntegrityError, OperationalError
 
 
-def _describe(error: ValidationError, names: dict[str, str] | None = None) -> str:
-    """Campo e motivo de cada erro, sem o valor recebido, que pode ser uma senha."""
-    lines = []
-    for detail in error.errors(include_input=False, include_url=False):
-        field = str(detail["loc"][0])
-        lines.append(f"{(names or {}).get(field, field)}: {detail['msg']}")
-    return "\n".join(lines)
-
-
 # A configuração é lida no import: um valor ausente ou inválido é explicado aqui.
 try:
     from src.config import envSettings
 except ValidationError as exc:
-    sys.exit(f"Configuração inválida.\n{_describe(exc)}")
+    problems = [f"{detail['loc'][0]}: {detail['msg']}" for detail in exc.errors(include_input=False)]
+    sys.exit("\n".join(["Configuração inválida.", *problems]))
 
 from src.database import TORTOISE_ORM
 from src.modules.role.service import RoleService
@@ -35,7 +27,6 @@ from src.modules.user.schemas import UserCreateSchema
 from src.modules.user.service import UserService
 
 ADMIN_FULL_NAME = "Admin"
-VARIABLE_NAMES = {"email": "ADMIN_EMAIL", "password": "ADMIN_PASSWORD"}
 
 
 class AdminEmailInUseError(Exception):
@@ -72,6 +63,14 @@ async def _create_admin_with_orm(email: str, password: str) -> bool:
         await Tortoise.close_connections()
 
 
+def _describe_refusal(error: ValidationError) -> str:
+    """Variável e motivo de cada erro, sem o valor recebido, que pode ser uma senha."""
+    return "\n".join(
+        f"ADMIN_{str(detail['loc'][0]).upper()}: {detail['msg']}"
+        for detail in error.errors(include_input=False)
+    )
+
+
 def _fail(message: str) -> int:
     print(message, file=sys.stderr)
     return 1
@@ -90,7 +89,7 @@ def main() -> int:
     try:
         created = asyncio.run(_create_admin_with_orm(email, password))
     except ValidationError as exc:
-        return _fail(f"Admin não criado.\n{_describe(exc, VARIABLE_NAMES)}")
+        return _fail(f"Admin não criado.\n{_describe_refusal(exc)}")
     except AdminEmailInUseError:
         return _fail(f"Admin não criado: {email} já é de um usuário que não é um admin ativo. Nada foi alterado.")
     except OperationalError as exc:
