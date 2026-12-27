@@ -6,10 +6,10 @@ from starlette.responses import JSONResponse
 from tortoise.contrib.fastapi import tortoise_exception_handlers
 
 from src.api.auth.routers import router as auth_router
-from src.api.role.routers import router as role_router
 from src.api.user.routers import router as user_router
 from src.common.exceptions import CoreException
 from src.database import register_orm
+from src.modules.role.router import router as role_router
 
 
 @asynccontextmanager

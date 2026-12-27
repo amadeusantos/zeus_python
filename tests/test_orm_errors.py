@@ -8,7 +8,7 @@ import uuid
 
 import pytest
 
-from src.infrastructure.persistence.tortoise_orm.models import Role
+from src.modules.role.models import Role
 from tests.helpers import create_role
 
 pytestmark = pytest.mark.anyio

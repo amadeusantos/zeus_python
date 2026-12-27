@@ -10,4 +10,4 @@
 - [ ] Criar ou atualizar um usuário e as suas roles é atômico: se a sincronização falhar, nada é gravado, e um teste cobre isso
 - [ ] Testes do service cobrem e-mail único, hash da senha, sincronização de roles e atualização parcial
 - [ ] O código antigo de user foi removido
-- [ ] Todos os testes de contrato passam sem edição
+- [ ] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou

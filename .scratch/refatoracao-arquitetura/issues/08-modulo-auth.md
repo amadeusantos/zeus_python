@@ -10,4 +10,4 @@
 - [ ] Usuário autenticado e exigência de admin são dependências declaradas nas rotas
 - [ ] Testes do service cobrem credenciais inválidas, usuário inativo, token inválido ou expirado e filtro de roles ativas
 - [ ] O código antigo de auth foi removido
-- [ ] Todos os testes de contrato passam sem edição
+- [ ] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou

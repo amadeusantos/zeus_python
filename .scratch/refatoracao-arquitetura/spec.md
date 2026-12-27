@@ -93,7 +93,7 @@ Reestruturar o projeto conforme o ADR-0001. Primeiro, criar testes que fixam os 
 
 - **Um bom teste** verifica só o comportamento externo: a resposta HTTP, ou o retorno e os erros de um service, e o estado final no banco. Não há mocks do ORM.
 - **Pontos de teste:** HTTP e services, como definido no `CLAUDE.md`.
-- **Testes HTTP:** são escritos sobre o código atual. Só os tickets de correção podem editá-los, e só nas asserções do defeito corrigido. Durante a refatoração, precisar editar um teste indica contrato quebrado.
+- **Testes HTTP:** são escritos sobre o código atual. Só os tickets de correção podem editá-los, e só nas asserções do defeito corrigido. Durante a refatoração, precisar editar um teste indica contrato quebrado. A única exceção são as linhas de `import`, nos tickets 06, 07, 08 e 11, quando o código importado muda de lugar.
 - **Testes de services:** são escritos junto com a extração de cada service.
 - **Isolamento:** o schema é recriado por execução, os dados são limpos entre os testes, e a suíte se recusa a rodar num banco que não seja de teste.
 - **Referência:** não há testes neste projeto. A suíte do `node-app` serve de modelo.
