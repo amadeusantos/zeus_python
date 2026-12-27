@@ -12,7 +12,6 @@ from pydantic import ValidationError
 from tortoise import Tortoise
 from tortoise.exceptions import DBConnectionError, IntegrityError, OperationalError
 
-
 # A configuração é lida no import: um valor ausente ou inválido é explicado aqui.
 try:
     from src.config import envSettings

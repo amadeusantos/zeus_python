@@ -138,7 +138,7 @@ SHORT_PASSWORD = DEFAULT_PASSWORD[:7]
         (admin_variables(email="not-an-email"), "ADMIN_EMAIL: value is not a valid email address"),
         ({"ADMIN_PASSWORD": DEFAULT_PASSWORD}, "Defina ADMIN_EMAIL"),
         ({"ADMIN_EMAIL": ADMIN_EMAIL}, "Defina ADMIN_PASSWORD"),
-        (admin_variables(password=""), "Defina ADMIN_PASSWORD"),
+        ({"ADMIN_EMAIL": ADMIN_EMAIL, "ADMIN_PASSWORD": ""}, "Defina ADMIN_PASSWORD"),
         ({}, "Defina ADMIN_EMAIL e ADMIN_PASSWORD"),
     ],
     ids=["weak", "short", "bad-email", "no-email", "no-password", "empty-password", "nothing"],
