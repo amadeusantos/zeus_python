@@ -39,6 +39,14 @@ class RoleService:
             raise RoleNotFoundException()
         return role
 
+    async def get_roles_by_ids(self, role_ids: list[UUID]) -> list[Role]:
+        """Busca as roles pedidas, ativas ou não, e falha se alguma não existir."""
+        unique_ids = set(role_ids)
+        roles = await Role.filter(id__in=unique_ids)
+        if len(roles) != len(unique_ids):
+            raise RoleNotFoundException()
+        return roles
+
     async def update_role(self, role_id: UUID, data: RoleUpdateSchema) -> Role:
         role = await self.get_role(role_id)
         if data.name and role.name != data.name:
