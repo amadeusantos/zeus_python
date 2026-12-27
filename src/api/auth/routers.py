@@ -9,7 +9,7 @@ from .exceptions import InvalidCredentialsException, UserInactiveException
 from src.modules.user.models import User
 from .schemas import AuthenticateSchema, TokenSchema
 from ..authentication import authenticated
-from ..password import verify_password
+from src.modules.auth.password import verify_password
 from src.common.schemas import UserPrincipal
 
 router = APIRouter(prefix="/auth", tags=["auth"])

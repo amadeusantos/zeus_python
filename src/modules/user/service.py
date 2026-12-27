@@ -3,9 +3,9 @@ from uuid import UUID
 
 from tortoise.transactions import in_transaction
 
-from src.api.password import hash_password
 from src.common.pagination import pagination
 from src.common.schemas import PaginationSchema
+from src.modules.auth.password import hash_password
 from src.modules.role.models import Role
 from src.modules.role.service import RoleService
 
