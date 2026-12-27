@@ -1,7 +1,7 @@
 from typing import List
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class InputSchema(BaseModel):
@@ -18,6 +18,12 @@ class PaginationSchema[T](BaseSchema):
     total_items: int
     total_pages: int
     result: List[T]
+
+
+def omittable(**constraints):
+    """Campo de atualização parcial: pode ser omitido, mas não recebe null."""
+    # O default não é validado; a factory evita publicar `"default": null` no OpenAPI.
+    return Field(default_factory=lambda: None, **constraints)
 
 
 class UserMinimalSchema(BaseSchema):

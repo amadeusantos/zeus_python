@@ -4,7 +4,7 @@ from uuid import UUID
 from pydantic import EmailStr, Field, field_validator
 from typing import Optional, List
 
-from ..schemas import InputSchema, BaseSchema, UserMinimalSchema, RoleMinimalSchema
+from ..schemas import InputSchema, BaseSchema, UserMinimalSchema, RoleMinimalSchema, omittable
 
 
 class UserSchema(UserMinimalSchema):
@@ -15,8 +15,8 @@ class UserCreateSchema(InputSchema):
     full_name: str = Field(min_length=2, max_length=256)
     email: EmailStr = Field(max_length=256)
     password: str = Field(min_length=8)
-    active: Optional[bool] = True
-    is_admin: Optional[bool] = False
+    active: bool = True
+    is_admin: bool = False
     role_ids: List[UUID] = Field(default_factory=list)
 
     @field_validator("password")
@@ -43,8 +43,8 @@ class UserCreateSchema(InputSchema):
 
 
 class UserUpdateSchema(BaseSchema):
-    full_name: Optional[str] = Field(None, min_length=2, max_length=256)
-    email: Optional[EmailStr] = Field(None, max_length=256)
-    active: Optional[bool] = None
-    is_admin: Optional[bool] = None
+    full_name: str = omittable(min_length=2, max_length=256)
+    email: EmailStr = omittable(max_length=256)
+    active: bool = omittable()
+    is_admin: bool = omittable()
     role_ids: Optional[List[UUID]] = None
