@@ -12,7 +12,7 @@ class User(Model):
     active = fields.BooleanField(default=True, index=True)
     is_admin = fields.BooleanField(default=False, index=True)
     roles = fields.ManyToManyField(
-        "models.Role", related_name="users", through="user_roles", forward_key="roles_id"
+        "models.Role", related_name="users", through="user_roles", forward_key="role_id"
     )
     class Meta:
         table = "users"
