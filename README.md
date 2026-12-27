@@ -80,6 +80,30 @@ createdb -h localhost -U postgres auth_db
 .venv/bin/tortoise -c src.database.TORTOISE_ORM migrate
 ```
 
+#### Admin inicial
+
+As rotas `/users` e `/roles` exigem um admin. Para criar o primeiro, defina as variáveis abaixo no ambiente ou no `.env`, além das que a API usa. Só este comando precisa delas.
+
+| Variável | Conteúdo |
+| --- | --- |
+| `ADMIN_EMAIL` | e-mail do admin |
+| `ADMIN_PASSWORD` | ao menos 8 caracteres, com maiúscula, minúscula, dígito e caractere especial |
+
+Depois das migrations, rode:
+
+```bash
+.venv/bin/python -m src.create_admin
+```
+
+Com a API no ar, entre com as mesmas credenciais:
+
+```bash
+curl -s http://localhost:8000/auth/authenticate -H 'Content-Type: application/json' \
+  -d '{"email": "<ADMIN_EMAIL>", "password": "<ADMIN_PASSWORD>"}'
+```
+
+Rodar o comando de novo não altera nada: se o e-mail já for de um admin ativo, ele só avisa, e a senha continua a mesma. Se for de um usuário comum ou inativo, o comando falha, sem promovê-lo nem reativá-lo.
+
 ### Banco existente
 
 Um banco criado antes das migrations já tem as tabelas, então a migration inicial é só registrada como aplicada (`--fake`), sem rodar SQL. Se você rodar `migrate` sem `--fake` nele, o comando falha com `relation "roles" already exists` e não altera as tabelas nem os dados.
