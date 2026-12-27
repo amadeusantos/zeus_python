@@ -57,6 +57,7 @@ def test_suite_aborts_when_the_configured_database_is_not_a_test_one():
         capture_output=True,
         text=True,
         timeout=60,
+        check=False,
     )
 
     assert result.returncode != 0
