@@ -69,7 +69,9 @@ Rode os comandos na raiz do projeto. Eles usam a mesma configuração da API, en
 
 `models` é o nome do app no `TORTOISE_ORM`. `makemigrations` aceita `-n <nome>` para nomear o arquivo, que deve ser revisado e versionado junto com a mudança do model.
 
-**Desfazer apaga dados:** `downgrade models` remove as tabelas `users`, `roles` e `user_roles` com tudo o que há nelas.
+**Desfazer apaga dados:** `downgrade models` remove as tabelas `users`, `roles` e `user_roles` com tudo o que há nelas, e `downgrade models 0001_initial` remove `created_at` e `updated_at`, com as datas registradas.
+
+A `0002_timestamps` adiciona essas duas colunas a `users` e `roles`. As linhas que já existem ficam com o momento em que ela é aplicada. As colunas têm default no banco, então quem insere direto nas tabelas não precisa informá-las.
 
 ### Banco novo
 
