@@ -3,6 +3,7 @@
 import os
 import subprocess  # nosec B404
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -192,3 +193,84 @@ async def test_database_with_roles_id_adopts_the_initial_migration_after_the_ren
     # O índice e a FK guardam os nomes antigos, e desfazer a migration não depende deles.
     tortoise_cli(disposable_database, "downgrade", "models")
     assert (await describe_schema(disposable_database))["columns"] == []
+
+
+# Timestamps, por cima de um banco que só tem a migration inicial
+
+ORIGINAL_DATA = (
+    "SELECT id, full_name, email, password, active, is_admin FROM users",
+    "SELECT id, name, description, active FROM roles",
+    "SELECT users_id, role_id FROM user_roles",
+)
+TIMESTAMPS = (
+    "SELECT created_at, updated_at FROM users",
+    "SELECT created_at, updated_at FROM roles",
+)
+
+
+async def read_rows(database_url: str, queries: tuple[str, ...]) -> list[list[tuple]]:
+    return [await fetch(database_url, query) for query in queries]
+
+
+async def test_timestamps_migration_keeps_the_data_and_fills_the_new_columns(disposable_database):
+    tortoise_cli(disposable_database, "migrate", "models", "0001_initial")
+    await execute(disposable_database, INSERT_DATA)
+    schema = await describe_schema(disposable_database)
+    data = await read_rows(disposable_database, ORIGINAL_DATA)
+    before = datetime.now(timezone.utc)
+
+    tortoise_cli(disposable_database, "migrate")
+
+    after = datetime.now(timezone.utc)
+    assert await read_rows(disposable_database, ORIGINAL_DATA) == data
+    for rows in await read_rows(disposable_database, TIMESTAMPS):
+        [(created_at, updated_at)] = rows
+        assert before <= created_at <= after
+        assert updated_at == created_at
+
+    migrated = await describe_schema(disposable_database)
+    assert sorted(set(migrated["columns"]) - set(schema["columns"])) == [
+        (table, column, "timestamp with time zone", True, "CURRENT_TIMESTAMP")
+        for table in ("roles", "users")
+        for column in ("created_at", "updated_at")
+    ]
+    assert set(schema["columns"]) <= set(migrated["columns"])
+    assert migrated["constraints"] == schema["constraints"]
+    assert migrated["indexes"] == schema["indexes"]
+
+
+async def test_unapplying_the_timestamps_migration_removes_only_its_columns(disposable_database):
+    tortoise_cli(disposable_database, "migrate", "models", "0001_initial")
+    await execute(disposable_database, INSERT_DATA)
+    schema = await describe_schema(disposable_database)
+    data = await read_data(disposable_database)
+    tortoise_cli(disposable_database, "migrate")
+    assert await describe_schema(disposable_database) != schema
+
+    tortoise_cli(disposable_database, "downgrade", "models", "0001_initial")
+
+    assert await describe_schema(disposable_database) == schema
+    assert await read_data(disposable_database) == data
+
+
+async def test_insert_without_timestamps_uses_the_database_default(disposable_database):
+    # Cargas externas, como o seed do k6, listam só as colunas que conhecem.
+    tortoise_cli(disposable_database, "migrate")
+    before = datetime.now(timezone.utc)
+
+    await execute(
+        disposable_database,
+        """
+        INSERT INTO roles (id, name, description, active)
+        VALUES ('11111111-1111-1111-1111-111111111111', 'EDITOR', NULL, true);
+        INSERT INTO users (id, full_name, email, password, active, is_admin)
+        VALUES
+            ('22222222-2222-2222-2222-222222222222', 'Ana', 'ana@example.com', 'hash', true, false);
+        """,
+    )
+
+    after = datetime.now(timezone.utc)
+    for rows in await read_rows(disposable_database, TIMESTAMPS):
+        [(created_at, updated_at)] = rows
+        assert before <= created_at <= after
+        assert before <= updated_at <= after

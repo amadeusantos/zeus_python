@@ -2,6 +2,7 @@
 
 import uuid
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 
 import pytest
 from argon2 import PasswordHasher
@@ -311,3 +312,41 @@ async def test_changes_neither_fields_nor_roles_when_the_role_sync_fails(service
 
     assert await stored_users() == [("Jane Doe", "jane@example.com", True, False)]
     assert await stored_role_names(created.id) == ["editors"]
+
+
+# Timestamps
+
+LONG_AGO = datetime(2000, 1, 1, tzinfo=timezone.utc)
+
+
+async def test_fills_the_timestamps_of_a_created_user(service):
+    before = datetime.now(timezone.utc)
+
+    created = await service.create_user(new_user())
+
+    after = datetime.now(timezone.utc)
+    stored = await User.get(id=created.id)
+    assert before <= stored.created_at <= after
+    assert before <= stored.updated_at <= after
+    assert (created.created_at, created.updated_at) == (stored.created_at, stored.updated_at)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        pytest.param({"full_name": "Jane Roe"}, id="field"),
+        pytest.param({"role_ids": []}, id="only-role-ids"),
+        pytest.param({}, id="nothing"),
+    ],
+)
+async def test_moves_only_updated_at_when_a_user_is_updated(service, changes):
+    created = await create_user()
+    await User.filter(id=created.id).update(created_at=LONG_AGO, updated_at=LONG_AGO)
+    before = datetime.now(timezone.utc)
+
+    updated = await service.update_user(uuid.UUID(created.id), UserUpdateSchema(**changes))
+
+    stored = await User.get(id=created.id)
+    assert stored.created_at == LONG_AGO
+    assert before <= stored.updated_at <= datetime.now(timezone.utc)
+    assert (updated.created_at, updated.updated_at) == (stored.created_at, stored.updated_at)

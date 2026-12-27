@@ -1,6 +1,7 @@
 """Regras do RoleService, chamado sem HTTP contra o banco de teste."""
 
 import uuid
+from datetime import datetime, timezone
 
 import pytest
 
@@ -172,3 +173,37 @@ async def test_lists_the_roles_in_the_requested_order(service, three_roles, orde
     page = await service.list_roles(page=1, size=10, ordering=ordering)
 
     assert [role.name for role in page.result] == names
+
+
+# Timestamps
+
+LONG_AGO = datetime(2000, 1, 1, tzinfo=timezone.utc)
+
+
+async def test_fills_the_timestamps_of_a_created_role(service):
+    before = datetime.now(timezone.utc)
+
+    created = await service.create_role(RoleCreateSchema(name="editors", description="Edits"))
+
+    after = datetime.now(timezone.utc)
+    stored = await Role.get(id=created.id)
+    for role in (created, stored):
+        assert before <= role.created_at <= after
+        assert before <= role.updated_at <= after
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [pytest.param({"description": "Edits"}, id="field"), pytest.param({}, id="nothing")],
+)
+async def test_moves_only_updated_at_when_a_role_is_updated(service, changes):
+    role = await create_role(name="editors")
+    await Role.filter(id=role.id).update(created_at=LONG_AGO, updated_at=LONG_AGO)
+    before = datetime.now(timezone.utc)
+
+    updated = await service.update_role(role.id, RoleUpdateSchema(**changes))
+
+    stored = await Role.get(id=role.id)
+    assert stored.created_at == LONG_AGO
+    assert before <= stored.updated_at <= datetime.now(timezone.utc)
+    assert (updated.created_at, updated.updated_at) == (stored.created_at, stored.updated_at)
