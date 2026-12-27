@@ -4,10 +4,10 @@
 
 **Blocked by:** 04: Estrutura base: `create_app()`, lifespan, configuração e `common`
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Model, schemas, exceções, service e router de role ficam no módulo
-- [ ] O router só trata HTTP, e o service não depende de HTTP
-- [ ] Testes do service cobrem nome único, busca inexistente, filtros e atualização parcial
-- [ ] O código antigo de role foi removido
-- [ ] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou
+- [x] Model, schemas, exceções, service e router de role ficam no módulo
+- [x] O router só trata HTTP, e o service não depende de HTTP
+- [x] Testes do service cobrem nome único, busca inexistente, filtros e atualização parcial
+- [x] O código antigo de role foi removido
+- [x] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou
