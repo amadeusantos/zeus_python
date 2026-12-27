@@ -5,7 +5,8 @@ from fastapi import APIRouter, Path, Query, Depends
 from starlette import status
 
 from src.api.authentication import Authorization
-from src.common.schemas import PaginationSchema, UserPrincipal, ordering_by
+from src.common.schemas import PaginationSchema, ordering_by
+from src.modules.auth.schemas import UserPrincipal
 from .schemas import RoleSchema, RoleCreateSchema, RoleUpdateSchema
 from .service import RoleService
 

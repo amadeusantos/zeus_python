@@ -5,12 +5,11 @@ from argon2.exceptions import VerificationError, VerifyMismatchError, InvalidHas
 from fastapi import APIRouter, Depends
 from src.config import envSettings
 
-from .exceptions import InvalidCredentialsException, UserInactiveException
+from src.modules.auth.exceptions import InvalidCredentialsException, UserInactiveException
 from src.modules.user.models import User
-from .schemas import AuthenticateSchema, TokenSchema
+from src.modules.auth.schemas import AuthenticateSchema, TokenSchema, UserPrincipal
 from ..authentication import authenticated
 from src.modules.auth.password import verify_password
-from src.common.schemas import UserPrincipal
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

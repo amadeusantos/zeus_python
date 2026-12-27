@@ -5,8 +5,9 @@ import jwt
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from src.common.exceptions import TokenInvalidException, ForbiddenException, NotAuthenticatedException
-from src.common.schemas import UserPrincipal
+from src.common.exceptions import NotAuthenticatedException
+from src.modules.auth.exceptions import ForbiddenException, TokenInvalidException
+from src.modules.auth.schemas import UserPrincipal
 from src.modules.user.models import User
 from src.config import envSettings
 
