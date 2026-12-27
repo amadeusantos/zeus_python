@@ -19,9 +19,11 @@ Também há defeitos que atrapalham a comparação com o `node-app` no TCC:
 - O model usa `user_roles.roles_id`, e o seed do k6 usa `role_id`.
 - O Argon2 bloqueia o event loop durante o login.
 
+Os testes de contrato revelaram ainda entradas inválidas que respondem 500 ou alteram dados sem avisar, como `role_ids` inexistentes, que apagam as roles do usuário.
+
 ## Solution
 
-Reestruturar o projeto conforme o ADR-0001. Primeiro, criar testes que fixam os contratos atuais. Depois, corrigir os quatro defeitos acima em tickets próprios. Por fim, refatorar módulo a módulo com os testes sempre verdes. Fora as correções listadas, nada muda para quem consome a API.
+Reestruturar o projeto conforme o ADR-0001. Primeiro, criar testes que fixam os contratos atuais. Depois, corrigir os defeitos acima em tickets próprios. Por fim, refatorar módulo a módulo com os testes sempre verdes. Fora as correções listadas, nada muda para quem consome a API.
 
 ## User Stories
 
@@ -47,6 +49,9 @@ Reestruturar o projeto conforme o ADR-0001. Primeiro, criar testes que fixam os 
 18. Como consumidor da API, quero que um payload inválido retorne 422 no formato padrão do FastAPI, para corrigir a entrada.
 19. Como operador, quero que `GET /health` retorne `{ "status": "ok" }` sem acessar o banco, para monitorar a API.
 20. Como consumidor da API, quero que as outras requisições sejam atendidas enquanto senhas são verificadas, para não esperar pelo login de terceiros.
+36. Como consumidor da API, quero que `null` em um campo que não o aceita retorne 422, para corrigir a entrada.
+37. Como admin, quero que `ordering` com um campo que não aparece na listagem retorne 422, para perceber o erro.
+38. Como admin, quero que `role_ids` com alguma role inexistente retorne 404 `Role not found` sem alterar nada, para não perder as roles do usuário.
 
 ### Desenvolvedor
 
@@ -71,7 +76,10 @@ Reestruturar o projeto conforme o ADR-0001. Primeiro, criar testes que fixam os 
 
 ## Implementation Decisions
 
-- **Contratos:** rotas, parâmetros, payloads, status e mensagens ficam como hoje. As únicas mudanças são `results` para `result` e os totais que passam a respeitar os filtros.
+- **Contratos:** rotas, parâmetros, payloads, status e mensagens ficam como hoje. As únicas mudanças são:
+  - `results` vira `result`;
+  - os totais respeitam os filtros;
+  - as entradas inválidas do ticket 03e respondem 401, 404 ou 422.
 - **Schema:** mesmas tabelas, tamanhos, índices e unicidades. A coluna do pivot passa a ser `role_id`, e a senha é `text`. Os timestamps são a única adição e entram por migration própria, com default no banco, porque o seed do k6 não os informa.
 - **UserService:** listar, criar, buscar, atualizar e remover. Criar e atualizar sincronizam as roles na mesma transação.
 - **RoleService:** listar, criar, buscar, atualizar e remover, com verificação de nome único.
@@ -93,7 +101,8 @@ Reestruturar o projeto conforme o ADR-0001. Primeiro, criar testes que fixam os 
 ## Out of Scope
 
 - Igualar outras diferenças em relação ao `node-app`: `ordering` e `ording`, o corpo do 401 sem token (`detail` aqui, `message` lá), a pontuação das mensagens e a ordem das checagens no login (aqui, inativo vem antes da senha).
-- Tratar `null` explícito no PATCH, `ordering` com campo inexistente e `role_ids` desconhecidos, que hoje são ignorados. Se os testes revelarem erros nesses casos, eles são reportados ao usuário.
+- Tratar espaços em nomes, maiúsculas no e-mail, valores de `page` e `size` muito grandes e o caractere nulo em textos.
+- Tratar roles com `description` nula gravadas direto no banco: a coluna aceita `null`, mas a resposta não. Pela API, isso deixa de ser possível com o ticket 03e.
 - Refresh token, permissões por role, troca de senha e soft delete.
 - CI, Dockerfile da aplicação, lint e formatação.
 

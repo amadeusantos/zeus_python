@@ -2,7 +2,7 @@
 
 **What to build:** o app é montado por uma função, com a infraestrutura compartilhada no lugar definido pelo ADR-0001. As rotas antigas continuam funcionando. Spec: `../spec.md`, user stories 24 a 26.
 
-**Blocked by:** 03a: Listagem com o campo `result`; 03b: Totais da paginação respeitam os filtros; 03c: Coluna `role_id` na associação de usuários e roles; 03d: Argon2 fora do event loop
+**Blocked by:** 03a: Listagem com o campo `result`; 03b: Totais da paginação respeitam os filtros; 03c: Coluna `role_id` na associação de usuários e roles; 03d: Argon2 fora do event loop; 03e: Entradas inválidas respondem 4xx e não alteram dados
 
 **Status:** ready-for-agent
 
