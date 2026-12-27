@@ -4,10 +4,19 @@
 
 **Blocked by:** 02: Contratos de `/users`; 03: Contratos de `/roles` e erros gerais
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] O model usa `role_id`
+- [x] O model usa `role_id`
 - [ ] O seed do k6 roda sem alteração sobre o schema de teste, e um usuário dele autentica e recebe as suas roles
-- [ ] Há uma instrução documentada para renomear a coluna em bancos que usam `roles_id`, sem perder dados
-- [ ] Nenhum banco existente é alterado neste ticket
-- [ ] Todos os testes de contrato passam sem edição
+- [x] Há uma instrução documentada para renomear a coluna em bancos que usam `roles_id`, sem perder dados
+- [x] Nenhum banco existente é alterado neste ticket
+- [x] Todos os testes de contrato passam sem edição
+
+## Resultado
+
+O critério do seed do k6 ficou **pendente**, por decisão do usuário de focar na arquitetura. O seed roda sem erro e preenche `role_id`, mas os usuários dele não autenticam:
+
+- os e-mails usam `@test.local`, que o `EmailStr` recusa com 422;
+- a senha é gravada como `bytea`, e a coluna oficial é `text`, então o hash não confere (401).
+
+Os dois ajustes são na massa de testes, fora deste repositório, e precisam ser feitos antes da próxima campanha de carga.
