@@ -1,5 +1,3 @@
-import os
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,5 +9,4 @@ class EnvSettings(BaseSettings):
     DATABASE_POOL_SIZE: int = 5
 
 
-_envSettings = EnvSettings(**{})
-envSettings = _envSettings
+envSettings = EnvSettings(**{})
