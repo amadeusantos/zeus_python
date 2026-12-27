@@ -18,11 +18,12 @@ src/
 ├── main.py            # create_app(): lifespan, routers e exception handlers
 ├── config.py          # env validado com pydantic-settings
 ├── database.py        # TORTOISE_ORM (usado pelo app e pela CLI) e RegisterTortoise
+├── create_admin.py    # comando que cria o admin inicial
 ├── common/            # exceptions.py, schemas.py, pagination.py
 ├── modules/
 │   ├── user/          # models | schemas | service | router | exceptions
 │   ├── role/
-│   └── auth/          # sem models; com dependencies.py e password.py
+│   └── auth/          # sem models: schemas | service | router | exceptions | dependencies | password
 └── migrations/
 tests/
 ```
@@ -53,6 +54,12 @@ tests/
 
 - pytest com httpx (`ASGITransport`), sobre o app retornado por `create_app()`.
 - Rodam contra um **Postgres de teste definido no `docker-compose.yml`**, separado do banco de desenvolvimento.
+
+## Divergências na implementação
+
+- `src/create_admin.py` não estava previsto. É a entrada de linha de comando do admin inicial (`python -m src.create_admin`) e usa o `UserService`.
+- `UserPrincipal` e as exceções de token inválido e de acesso proibido ficam em `modules/auth/`, não em `common/`.
+- Nem todo erro passa pelo `CoreException` e tem o corpo `{ "message": ... }`. O 422 de validação é o padrão do FastAPI, o 401 sem `Authorization: Bearer` vem do `HTTPBearer`, e `DoesNotExist` (404) e `IntegrityError` (422) usam os handlers do Tortoise. Todos respondem com `detail`.
 
 ## Consequências
 
