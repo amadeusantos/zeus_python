@@ -1,7 +1,7 @@
 """A suíte apaga o schema e os dados, então só pode rodar num banco de teste."""
 
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 from pathlib import Path
 
@@ -49,7 +49,8 @@ def test_suite_aborts_when_the_configured_database_is_not_a_test_one():
     # Porta 1: mesmo que a trava falhe, não há banco para conectar.
     env = {**os.environ, "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:1/auth_db"}
 
-    result = subprocess.run(
+    # Falso positivo dos analisadores: argumentos fixos, sem shell e sem entrada externa.
+    result = subprocess.run(  # nosec B603  # nosemgrep
         [sys.executable, "-m", "pytest", "tests/test_health.py", "-p", "no:cacheprovider"],
         cwd=Path(__file__).resolve().parent.parent,
         env=env,

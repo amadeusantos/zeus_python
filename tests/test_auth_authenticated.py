@@ -1,3 +1,4 @@
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -75,7 +76,7 @@ async def test_returns_401_for_a_token_signed_with_another_key(client):
     user = await create_user()
     token = jwt.encode(
         {"sub": user.id, "exp": datetime.now(timezone.utc) + timedelta(hours=1)},
-        "another-secret-key" * 4,
+        secrets.token_urlsafe(64),
         algorithm="HS512",
     )
 
