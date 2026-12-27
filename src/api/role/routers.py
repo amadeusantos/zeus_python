@@ -10,7 +10,7 @@ from .schemas import RoleSchema, RoleCreateSchema, RoleUpdateSchema
 from .validations import validate_name
 from ..authentication import Authorization
 from ..database import pagination
-from ..schemas import PaginationSchema, UserPrincipal
+from ..schemas import PaginationSchema, UserPrincipal, ordering_by
 
 router = APIRouter(prefix="/roles", tags=["roles"])
 
@@ -32,7 +32,7 @@ async def get_roles(
     page: Annotated[int, Query(ge=1)] = 1,
     size: Annotated[int, Query(ge=1)] = 10,
     ordering: Annotated[
-        Optional[str], Query()
+        Optional[str], Query(), ordering_by(RoleSchema)
     ] = None,
     name: Annotated[Optional[str], Query()] = None,
     active: Annotated[Optional[bool], Query()] = None,

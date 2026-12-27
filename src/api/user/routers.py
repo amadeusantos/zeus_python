@@ -10,7 +10,7 @@ from .actions import sync_roles
 from ..authentication import Authorization
 from ..database import pagination
 from ..password import hash_password
-from ..schemas import PaginationSchema, UserMinimalSchema, UserPrincipal
+from ..schemas import PaginationSchema, UserMinimalSchema, UserPrincipal, ordering_by
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -40,7 +40,7 @@ async def get_users(
     page: Annotated[int, Query(ge=1)] = 1,
     size: Annotated[int, Query(ge=1)] = 10,
     ordering: Annotated[
-        Optional[str], Query()
+        Optional[str], Query(), ordering_by(UserMinimalSchema)
     ] = None,
     email: Annotated[Optional[str], Query()] = None,
     active: Annotated[Optional[bool], Query()] = None,
