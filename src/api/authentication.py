@@ -1,4 +1,5 @@
 from typing import Annotated
+from uuid import UUID
 
 import jwt
 from fastapi import Depends
@@ -10,14 +11,26 @@ from src.infrastructure.persistence.tortoise_orm.models import User
 from src.config import envSettings
 
 
+def _parse_user_id(sub: str) -> UUID:
+    try:
+        return UUID(sub)
+    except ValueError:
+        raise TokenInvalidException()
+
+
 async def authenticated(
         authorization: Annotated[HTTPAuthorizationCredentials | None, Depends(HTTPBearer())],
 ):
     if authorization is None:
         raise NotAuthenticatedException()
     try:
-        payload = jwt.decode(authorization.credentials, envSettings.SECRET_KEY, algorithms=["HS512"])
-        user_id: str = payload.get("sub", "")
+        payload = jwt.decode(
+            authorization.credentials,
+            envSettings.SECRET_KEY,
+            algorithms=["HS512"],
+            options={"require": ["sub", "exp"]},
+        )
+        user_id = _parse_user_id(payload["sub"])
         user = await User.get_or_none(id=user_id, active=True).prefetch_related("roles")
         if user is None:
             raise TokenInvalidException()
