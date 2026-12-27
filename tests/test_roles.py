@@ -2,7 +2,7 @@ import uuid
 
 import pytest
 
-from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.user.models import User
 from src.modules.role.models import Role
 from tests.helpers import (
     bearer,

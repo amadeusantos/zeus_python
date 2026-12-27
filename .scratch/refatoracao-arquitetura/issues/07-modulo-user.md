@@ -4,10 +4,10 @@
 
 **Blocked by:** 06: Módulo role
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Model, schemas, exceções, service e router de user ficam no módulo
-- [ ] Criar ou atualizar um usuário e as suas roles é atômico: se a sincronização falhar, nada é gravado, e um teste cobre isso
-- [ ] Testes do service cobrem e-mail único, hash da senha, sincronização de roles e atualização parcial
-- [ ] O código antigo de user foi removido
-- [ ] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou
+- [x] Model, schemas, exceções, service e router de user ficam no módulo
+- [x] Criar ou atualizar um usuário e as suas roles é atômico: se a sincronização falhar, nada é gravado, e um teste cobre isso
+- [x] Testes do service cobrem e-mail único, hash da senha, sincronização de roles e atualização parcial
+- [x] O código antigo de user foi removido
+- [x] Todos os testes de contrato passam sem edição, exceto linhas de `import` cujo caminho mudou

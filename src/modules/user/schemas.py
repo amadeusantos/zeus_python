@@ -28,7 +28,7 @@ class UserCreateSchema(InputSchema):
             errors.append("missing uppercase letter")
 
         if not re.search(r"[a-z]", value):
-                errors.append("missing lowercase letter")
+            errors.append("missing lowercase letter")
 
         if not re.search(r"\d", value):
             errors.append("missing digit")

@@ -1,7 +1,7 @@
 from typing import List
 from uuid import UUID
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 
 class InputSchema(BaseModel):
