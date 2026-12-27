@@ -4,9 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, Query, Depends
 from starlette import status
 
-from src.infrastructure.persistence.tortoise_orm.models import Role
-from .exceptions import RoleNotFoundException
-from .schemas import RoleSchema, RoleCreateSchema, RoleUpdateSchema
+from src.modules.role.exceptions import RoleNotFoundException
+from src.modules.role.models import Role
+from src.modules.role.schemas import RoleSchema, RoleCreateSchema, RoleUpdateSchema
 from .validations import validate_name
 from ..authentication import Authorization
 from src.common.pagination import pagination

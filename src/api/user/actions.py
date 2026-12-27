@@ -1,7 +1,8 @@
 from uuid import UUID
 from typing import List
-from src.api.role.exceptions import RoleNotFoundException
-from src.infrastructure.persistence.tortoise_orm.models import User, Role
+from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.role.exceptions import RoleNotFoundException
+from src.modules.role.models import Role
 
 async def get_roles(role_ids: List[UUID]) -> List[Role]:
     """Busca as roles pedidas, ativas ou não, e falha se alguma não existir."""

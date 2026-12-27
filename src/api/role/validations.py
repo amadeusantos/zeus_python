@@ -1,5 +1,5 @@
-from src.infrastructure.persistence.tortoise_orm.models import Role
-from .exceptions import RoleNameAlreadyExistsException
+from src.modules.role.exceptions import RoleNameAlreadyExistsException
+from src.modules.role.models import Role
 
 
 async def validate_name(name: str):

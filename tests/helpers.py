@@ -6,7 +6,8 @@ from argon2 import PasswordHasher
 from httpx import AsyncClient
 
 from src.config import envSettings
-from src.infrastructure.persistence.tortoise_orm.models import Role, User
+from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.role.models import Role
 
 
 def _generate_password() -> str:

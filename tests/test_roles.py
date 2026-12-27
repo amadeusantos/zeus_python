@@ -2,7 +2,8 @@ import uuid
 
 import pytest
 
-from src.infrastructure.persistence.tortoise_orm.models import Role, User
+from src.infrastructure.persistence.tortoise_orm.models import User
+from src.modules.role.models import Role
 from tests.helpers import (
     bearer,
     create_admin_with_token,
