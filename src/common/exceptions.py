@@ -3,7 +3,3 @@ class CoreException(Exception):
         self.status_code = status_code
         self.message = message
         super().__init__(self.message)
-
-class NotAuthenticatedException(CoreException):
-    def __init__(self):
-        super().__init__(401, "Not authenticated")
