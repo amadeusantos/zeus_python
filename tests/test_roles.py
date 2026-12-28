@@ -1,6 +1,7 @@
 import uuid
 
 import pytest
+from tortoise.connection import get_connection
 
 from src.modules.user.models import User
 from src.modules.role.models import Role
@@ -64,7 +65,7 @@ async def stored_roles() -> list[tuple[str, str, bool]]:
 
 async def count_associations() -> int:
     # SQL sem nomes de coluna: enxerga linhas órfãs e não depende do nome da coluna do pivot.
-    rows = await User._meta.db.execute_query_dict("SELECT COUNT(*) AS total FROM user_roles")
+    rows = await get_connection("default").execute_query_dict("SELECT COUNT(*) AS total FROM user_roles")
     return rows[0]["total"]
 
 

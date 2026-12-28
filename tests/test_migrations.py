@@ -33,6 +33,7 @@ def tortoise_cli(database_url: str, *args: str) -> str:
         capture_output=True,
         text=True,
         timeout=60,
+        check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     return result.stdout
