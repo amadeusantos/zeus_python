@@ -4,11 +4,11 @@
 
 **Blocked by:** 08: Módulo auth; 09: Timestamps em user e role; 10: Admin inicial
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Os diretórios `api` e `infrastructure` foram removidos, e nada os referencia
-- [ ] Dependências diretas sem uso foram removidas
-- [ ] O `mypy` roda sem erros novos em relação ao início da refatoração
-- [ ] O servidor sobe com o comando documentado e responde em `/health`
-- [ ] A estrutura bate com o ADR-0001, ou a divergência foi registrada nele
-- [ ] Todos os testes de contrato e de services passam, sem edição dos testes de contrato, exceto linhas de `import` cujo caminho mudou
+- [x] Os diretórios `api` e `infrastructure` foram removidos, e nada os referencia
+- [x] Dependências diretas sem uso foram removidas
+- [x] O `mypy` roda sem erros novos em relação ao início da refatoração
+- [x] O servidor sobe com o comando documentado e responde em `/health`
+- [x] A estrutura bate com o ADR-0001, ou a divergência foi registrada nele
+- [x] Todos os testes de contrato e de services passam, sem edição dos testes de contrato, exceto linhas de `import` cujo caminho mudou
