@@ -4,7 +4,7 @@
 
 **Blocked by:** nenhum
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Vulnerabilidades
 
@@ -28,9 +28,9 @@ Só essas três versões mudam. As outras dependências ficam como estão, mesmo
 
 ## Critérios de aceite
 
-- [ ] As três dependências estão nas versões novas, e nenhuma outra versão mudou
-- [ ] O `pip-audit` não encontra vulnerabilidades em `requirements.txt` nem em `requirements-dev.txt`
-- [ ] Num ambiente novo com cada arquivo, o `pip check` não acusa conflitos
-- [ ] Só com `requirements.txt`, o servidor sobe e responde em `/health`
-- [ ] Todos os testes passam sem edição, e o OpenAPI continua idêntico
-- [ ] O README explica como repetir a verificação com o `pip-audit`, sem incluí-lo nas dependências do projeto
+- [x] As três dependências estão nas versões novas, e nenhuma outra versão mudou
+- [x] O `pip-audit` não encontra vulnerabilidades em `requirements.txt` nem em `requirements-dev.txt`
+- [x] Num ambiente novo com cada arquivo, o `pip check` não acusa conflitos
+- [x] Só com `requirements.txt`, o servidor sobe e responde em `/health`
+- [x] Todos os testes passam sem edição, e o OpenAPI continua idêntico
+- [x] O README explica como repetir a verificação com o `pip-audit`, sem incluí-lo nas dependências do projeto
