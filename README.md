@@ -51,6 +51,23 @@ Não é preciso configurar o `.env`: a suíte define as próprias variáveis. Pa
 
 Os testes das migrations também criam e removem um banco `<nome>_migrations_test` no mesmo servidor (por exemplo, `auth_db_migrations_test`), então o usuário precisa poder criar bancos.
 
+## Vulnerabilidades nas dependências
+
+Para procurar vulnerabilidades conhecidas nas versões fixadas, use o [`pip-audit`](https://pypi.org/project/pip-audit/). Ele não é dependência do projeto: instale-o num ambiente à parte, fora do repositório. Na raiz do projeto, com acesso à internet:
+
+```bash
+auditoria="$(mktemp -d)"
+python -m venv "$auditoria"
+"$auditoria/bin/pip" install pip-audit
+"$auditoria/bin/pip-audit" -r requirements.txt
+"$auditoria/bin/pip-audit" -r requirements-dev.txt
+"$auditoria/bin/pip-audit" -r requirements.txt --vulnerability-service osv
+"$auditoria/bin/pip-audit" -r requirements-dev.txt --vulnerability-service osv
+rm -rf "$auditoria"
+```
+
+Sem `--vulnerability-service`, a consulta é na base do PyPI; com `osv`, na base OSV.
+
 ## Migrations
 
 O schema é versionado pelas migrations nativas do Tortoise, em `src/migrations/`. Elas **não rodam sozinhas**: aplicá-las é um comando explícito.
